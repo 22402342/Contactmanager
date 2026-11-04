@@ -14,5 +14,21 @@ class ContactManager:
 
         self.contacts[contact.contact_id] = contact
         return True
+    
+
+    # Displaying details of current stored
+    # contacts, and if dictionary is empty,
+    # message disp;ayed.
+
+    def display_contacts(self):
+        if not self.contacts:
+            print("no contacts found.")
+            return
+
+        for contact in self.contacts.values():
+            print("ID:", contact.contact_id)
+            print("Name:", contact.name)
+            print("Phone: ", contact.phone)
+            print("Email: ", contact.email)
 
     
