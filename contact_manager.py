@@ -28,7 +28,7 @@ class ContactManager:
         for contact in self.contacts.values():
             print("ID:", contact.contact_id)
             print("Name:", contact.name)
-            print("Phone: ", contact.phone)
-            print("Email: ", contact.email)
+            print("Phone:", contact.phone)
+            print("Email:", contact.email)
 
     
