@@ -31,4 +31,10 @@ class ContactManager:
             print("Phone:", contact.phone)
             print("Email:", contact.email)
 
+
+    # Search a contact using its ID. 
+    
+    def search_by_id(self, contact_id):
+        return self.contacts.get(contact_id)
+
     
