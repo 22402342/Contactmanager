@@ -5,7 +5,7 @@ class ContactManager:
     
     
     # Adding new contat to dictionry, also
-    # checking if id isnt already exsiting.
+    # checking if it isnt already exsiting.
     # Contact object stored using ID as key.
     
     def add_contact(self, contact):
@@ -18,7 +18,7 @@ class ContactManager:
 
     # Displaying details of current stored
     # contacts, and if dictionary is empty,
-    # message disp;ayed.
+    # message displayed.
 
     def display_contacts(self):
         if not self.contacts:
@@ -36,5 +36,17 @@ class ContactManager:
     
     def search_by_id(self, contact_id):
         return self.contacts.get(contact_id)
+
+
+
+    # Search a contact by comparing each
+    # stored name without regard to
+    # upper or lower case.
+
+    def search_by_name(self, name):
+        for contact in self.contacts.values():
+            if contact.name.lower() == name.lower():
+                return contact
+        return None
 
     
