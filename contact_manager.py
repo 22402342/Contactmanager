@@ -49,4 +49,18 @@ class ContactManager:
                 return contact
         return None
 
+
+    # Update current conacts details by ID,
+    # and if contact not found, return
+    # false.
+
+    def update_contact(self, contact_id, name, phone, email):
+        contact = self.search_by_id(contact_id)
+        if contact is None:
+            return False
+        contact.name = name
+        contact.phone = phone
+        contact.email = email 
+        return True
+
     
