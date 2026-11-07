@@ -63,4 +63,17 @@ class ContactManager:
         contact.email = email 
         return True
 
+
+
+    
+    # Delete contact via ID from
+    # dictionary and retrun false if
+    # contact isnt their.
+
+    def delete_contact(self, contact_id):
+        if contact_id not in self.contacts:
+            return False
+        del self.contacts[contact_id]
+        return True 
+
     
