@@ -1,3 +1,5 @@
+from sorting import merge_sort
+
 class ContactManager:
     def __init__(self):
         self.contacts = {}
@@ -76,4 +78,20 @@ class ContactManager:
         del self.contacts[contact_id]
         return True 
 
+
+    # Displaying contacts alphabetically
+    # via merge sort, and if there isnt
+    # any, mesage displayes.
+
+    def display_sorted_contacts(self):
+        if not self.contacts:
+            print("no contacts found.")
+            return
+        contact_list = list(self.contacts.values())
+        sorted_contacts = merge_sort(contact_list)
+        for contact in sorted_contacts:
+            print("ID:", contact.contact_id)
+            print("Name:", contact.name)
+            print("Phone:", contact.phone)
+            print("Email:", contact.email)
     
