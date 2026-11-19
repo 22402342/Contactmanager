@@ -167,4 +167,173 @@ class ContactManagerGUI:
         )
         self.show_all_button.pack(pady=5)
 
+
+    # Add contact
+    
+    def add_contact(self):
+
+        try:
+            contact_id = int(self.id_entry.get())
+
+        except ValueError:
+            messagebox.showerror(
+                "Invalid ID",
+                "Contact ID must be a whole number"
+            )
+            return
+
+        name = self.name_entry.get().strip()
+        phone = self.phone_entry.get().strip()
+        email = self.email_entry.get().strip()
+
+        if not name or not phone or not email:
+            messagebox.showerror(
+                "Missing Information",
+                "Please fill in all contact fields."
+            )
+            return
+
+        contact = Contact(
+            contact_id,
+            name,
+            phone,
+            email
+        )
+
+        added = self.manager.add_contact(contact)
+
+        if added:
+            messagebox.showinfo(
+                "Success",
+                "Contact added successfully!"
+            )
+            self.show_all_contacts()
+
+        else:
+            messagebox.showerror(
+                "Duplicate ID",
+                "A contact with this ID already exists."
+            )
+
+
+    # Search contact by ID
+
+    def search_contact(self):
+
+        try:
+            contact_id = int(self.id_entry.get())
+
+        except ValueError:
+            messagebox.showerror(
+                "Invalid ID",
+                "Please enter a valid contact ID."
+            )
+            return
+
+        contact = self.manager.search_by_id(contact_id)
+
+        if contact is None:
+            messagebox.showerror(
+                "Not Found",
+                "No contact found with this ID."
+            )
+            return
+
+        self.contact_list.delete(0, tk.End)
+
+        contact_text = (
+            f"{contact.contact_id} | "
+            f"{contact.name} | "
+            f"{contact.phone} | "
+            f"{contact.email}"
+        )
+
+        self.contact_list.insert(tk.End, contact_text)
+
+
+    # Update contact
+
+    def update_contact(self):
+
+        try:
+            contact_id = int(self.id_entry.get())
+
+        except ValueError:
+            messagebox.showerror(
+                "Invalid ID",
+                "Please enter a valid contact ID."
+            )
+            return
+
+        name = self.name_entry.get().strip()
+        phone = self.phone_entry.get().strip()
+        email = self.email_entry.get().strip()
+
+        if not name or not phone or not email:
+            messagebox.showerror(
+                "Missing Information",
+                "Please fill in all contact fields."
+            )
+            return
+
+        updated = self.manager.update_contact(
+            contact_id,
+            name,
+            phone,
+            email
+        )
+
+        if updated:
+            messagebox.showinfo(
+                "Success",
+                "Contact updated successfully!"
+            )
+            self.show_all_contacts()
+
+        else:
+            messagebox.showerror(
+                "Not Found",
+                "No contact found with this ID."
+            )
+
+
+    # Delete contact
+
+    def delete_contact(self):
+
+        try:
+            contact_id = int(self.id_entry.get())
+
+        except ValueError:
+            messagebox.showerror(
+                "Invalid ID",
+                "No contact found with this ID."
+            ) 
+            return
+
+        contact = self.manager.search_by_id(contact_id)
+
+        if contact is None:
+            messagebox.showerror(
+                "Not Found",
+                "No contact found with this ID."
+            )
+            return
+
+        confirm = messagebox.askyesno(
+            "Confirm Deletion",
+            f"Are you sure you want to delete {contact.name}?"
+        )
+
+        if not confirm:
+            return
+
+        deleted = self.manager.delete_contact(contact_id)
+
+        if deleted:
+            messagebox.showinfo(
+                "Success",
+                "Contact deleted successfully!"
+            )
+            self.show_all_contacts()
         
