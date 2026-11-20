@@ -336,4 +336,124 @@ class ContactManagerGUI:
                 "Contact deleted successfully!"
             )
             self.show_all_contacts()
+
+
+    # Display all contacts
+
+    def show_all_contacts(self):
+
+        self.contact_list.delete(0, tk.END)
+
+        for contact in self.manager.contacts.values():
+
+            contact_text = (
+                f"{contact.contact_id} | "
+                f"{contact.name} | "
+                f"{contact.phone} | "
+                f"{contact.email}"
+            )
+
+            self.contact_list.insert(tk.END, contact_text)
+
+    def search_by_name(self):
+        name = self.name_entry.get().strip()
+
+        if not name:
+            messagebox.showerror(
+                "Missing Name",
+                "Please enter a name to search for."
+            )
+            return
+
+        contact = self.manager.search_by_name(name)
+
+        if contact is None:
+            messagebox.showerror(
+                "Not Found",
+                "No contact found with this name."
+            )
+            return
+
+        self.contact_list.delete(0, tk.END)
+
+        contact_text = (
+            f"{contact.contact_id} | "
+            f"{contact.name} | "
+            f"{contact.phone} | "
+            f"{contact.email}"
+        )
+
+        self.contact_list.insert(tk.END, contact_text)
+
+
+    def sort_contacts(self):
+        contact_list = list(self.manager.contacts.values())
+
+        if not contact_list:
+            messagebox.showinfo(
+                "No Contacts",
+                "There are no contacts to sort."
+            )
+            return
+
+        sorted_contacts = merge_sort(contact_list)
+
+        self.contact_list.delete(0, tk.END)
+
+        for contact in sorted_contacts:
+            contact_text = (
+                f"{contact.contact_id} | "
+                f"{contact.name} | "
+                f"{contact.phone} | "
+                f"{contact.email}"
+            )
+
+            self.contact_list.insert(tk.END, contact_text)
+
+
+    def save_contacts_to_file(self):
+        try:
+            save_contacts(self.manager)
+
+        except OSError as error:
+            messagebox.showerror(
+                "Save Error",
+                f"Could not save contacts:\n{error}"
+            )
+            return
+
+        messagebox.showinfo(
+            "Saved",
+            "Contacts saved successfully!"
+        )
+
+    def reload_contacts(self):
+        confirm = messagebox.askyesno(
+            "Reload Contacts",
+            "Reload saved contacts? Unsaved changes will be lost."
+        )
+
+        if not confirm:
+            return
+
+        new_manager = ContactManager()
+
+        loaded = load_contacts(new_manager)
+
+        if not loaded:
+            messagebox.showerror(
+                "Load Error",
+                "No valid saved contacts file could be loaded."
+            )
+            return
+
+        self.manager = new_manager
+
+        self.show_all_contacts()
+
+        messagebox.showinfo(
+            "Loaded",
+            "Saved contacts loaded successfully!"
+        )
+
         
