@@ -57,7 +57,7 @@ class ContactManagerGUI:
         )
 
         self.phone_entry = tk.Entry(form_frame)
-        self.name_entry.grid(row=2, column=1, padx=10, pady=5)
+        self.phone_entry.grid(row=2, column=1, padx=10, pady=5)
 
         # Email
         tk.Label(form_frame, text="Email:").grid(
