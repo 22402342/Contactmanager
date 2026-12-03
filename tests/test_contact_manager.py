@@ -33,7 +33,7 @@ class TestContactManager(unittest.TestCase):
             "Alice"
         )
 
-    # Ttest hat an exisitng ID cannot be
+    # Test hat an exisitng ID cannot be
     # used twice.
 
     def test_duplicate_id(self):
@@ -46,7 +46,7 @@ class TestContactManager(unittest.TestCase):
         self.assertFalse(self.manager.add_contact(lucas))
         self.assertEqual(len(self.manager.contacts), 1)
 
-    # Test that bname searching ignores
+    # Test that name searching ignores
     # capitalisation.
 
     def test_search_by_name(self):
@@ -55,4 +55,34 @@ class TestContactManager(unittest.TestCase):
         result = self.manager.search_by_name("ALICE")
 
         self.assertEqual(result.contact_id, 101)
+
+    # Test tht an exisitng contacts
+    # details can be updated.
+
+    def test_update_contact(self):
+        self.manager.add_contact(self.alice)
+
+        result = self.manager.update_contact(
+            101, "Alice Rashford", "07999999999",
+            "alice.rashford@example.com"
+        )
+
+        self.assertTrue(result)
+        self.assertEqual(
+            self.manager.search_by_id(101).name,
+            "Alice Rashford"
+        )
+
+    # Test that a deleted contact
+    # cannot be found again.
+
+    def test_delete_contact(self):
+        self.manager.add_contact(self.alice)
+
+        self.assertTrue(self.manager.delete_contact(101))
+        self.assertIsNone(self.manager.search_by_id(101))
+        self.assertFalse(self.manager.delete_contact(101))
+
+if __name__ == "__main__":
+    unittest.main()
     
