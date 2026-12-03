@@ -48,4 +48,27 @@ class TestStorage(unittest.TestCase):
             new_manager.search_by_id(101).name,
             "Alice"
         )
+
+    # Test that saving an empty manager
+    # creates an empty json list.
+
+    def test_empty_manager(self):
+        save_contacts(self.manager, self.filename)
+
+        with open(self.filename, "r", encoding="utf-8") as file:
+            data = json.load(file)
+
+        self.assertEqual(data, [])
+
+    # Test that loading a missing file
+    # returns false.
+
+    def test_missing_file(self):
+        result = load_contacts(self.manager, self.filename)
+
+        self.assertFalse(result)
+        self.assertEqual(len(self.manager.contacts), 0)
+
+    #
+
     
