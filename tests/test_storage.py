@@ -69,6 +69,42 @@ class TestStorage(unittest.TestCase):
         self.assertFalse(result)
         self.assertEqual(len(self.manager.contacts), 0)
 
-    #
+    # Test that a null contact record is
+    # rejected without crashing.
+
+    def test_null_record(self):
+        with open(self.filename, "w", encoding="utf-8") as file:
+            json.dump([None], file)
+
+        result = load_contacts(self.manager, self.filename)
+
+        self.assertFalse(result)
+        self.assertEqual(len(self.manager.contacts), 0)
+
+    # Test that a contact ID larger
+    # than 65 bits can be saved and
+    # loaded.
+
+    def test_large_integer(self):
+        large_id = 2 ** 70
+
+        contact = Contact(
+            large_id, "Large ID", "07111111111", "large@example.com"
+        )
+
+        self.manager.add_contact(contact)
+        save_contacts(self.manager, self.filename)
+
+        new_manager = ContactManager()
+        result = load_contacts(new_manager, self.filename)
+
+        self.assertTrue(result)
+        self.assertEqual(
+            new_manager.search_by_id(large_id).contact_id,
+            large_id
+        )
+
+if __name__ == "__main__":
+    unittest.main()
 
     
