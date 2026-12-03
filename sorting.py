@@ -8,7 +8,7 @@ def merge_sort(contacts):
     left = contacts[:middle]
     right = contacts[middle:]
     left = merge_sort(left)
-    right = merge_sort[right]
+    right = merge_sort(right)
     return merge(left, right)
 
 # Merge two sorted contacts list
