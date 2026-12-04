@@ -68,3 +68,31 @@ print("Contacts | ID lookup ms | Name search ms | Merge Sort ms")
 print("-" * 58)
 for size in (1000, 10000, 100000):
     run_performance_test(size)
+
+
+# Stress test using a million contacts
+
+RUN_THE_MILLION_TEST = False
+
+if RUN_THE_MILLION_TEST:
+    manager = ContactManager()
+
+    for contact_id in range(1_000_000):
+        manager.add_contact(
+            Contact(
+                contact_id,
+                f"Person {contact_id}",
+                "07000000000",
+                "test@example.com"
+            )
+        )
+
+    assert len(manager.contacts) == 1_000_000
+
+    found = manager.search_by_id(999_999)
+
+    assert found is not None
+    assert found.contact_id == 999_999
+
+    print("The one million contact stress test: PASS")
+    
