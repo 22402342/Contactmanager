@@ -1,7 +1,7 @@
 # The contact class represents an individual 
-# contact and stores their persoanl infornation.
+# contact and stores their personal information.
 # Constructor initialises a new contact object
-# with unique ID and details.
+# with ID and details.
 
 class Contact:
     def __init__(self, contact_id, name, phone, email):
