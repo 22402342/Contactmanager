@@ -1,14 +1,26 @@
 [
     {
-        "contact_id": 100,
-        "name": "Dylan",
-        "phone": "Smith",
-        "email": "Dylan@xyzexample.com"
+        "contact_id": 101,
+        "name": "Sam Harris",
+        "phone": "078900988776",
+        "email": "sam@example.com"
     },
     {
-        "contact_id": 101,
-        "name": "Sam",
-        "phone": "09876877665",
-        "email": "Sam@example.com"
+        "contact_id": 267,
+        "name": "Alex Smith",
+        "phone": "07876566778",
+        "email": "alex@example.com"
+    },
+    {
+        "contact_id": 342,
+        "name": "Brian Garfield",
+        "phone": "07896899887",
+        "email": "brian@example.com"
+    },
+    {
+        "contact_id": 207,
+        "name": "Adam Saudners",
+        "phone": "0989099009",
+        "email": "adam@example.com"
     }
 ]

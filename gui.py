@@ -239,7 +239,7 @@ class ContactManagerGUI:
             )
             return
 
-        self.contact_list.delete(0, tk.End)
+        self.contact_list.delete(0, tk.END)
 
         contact_text = (
             f"{contact.contact_id} | "
@@ -248,7 +248,7 @@ class ContactManagerGUI:
             f"{contact.email}"
         )
 
-        self.contact_list.insert(tk.End, contact_text)
+        self.contact_list.insert(tk.END, contact_text)
 
 
     # Update contact
