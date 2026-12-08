@@ -72,7 +72,7 @@ for size in (1000, 10000, 100000):
 
 # Stress test using a million contacts
 
-RUN_THE_MILLION_TEST = False
+RUN_THE_MILLION_TEST = True
 
 if RUN_THE_MILLION_TEST:
     manager = ContactManager()
